@@ -1,0 +1,125 @@
+<div [style.background-color]="colorFavorito || '#f0f0f0'" class="pagina">
+
+    <div class="formulario">
+        <main>
+            <div class="main-header">
+              <div class="estado-contador">
+                <p class="estado" [style.color]="estadoGuardado() === 'Guardado' ? 'green' : 'red'">
+                  {{ estadoGuardado() }}
+                </p>
+                @if (contador() > 0) {
+                  <p class="contador">Guardados: {{ contador() }}</p>
+                }
+              </div>
+            </div>
+            <img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120">
+          </main>
+
+
+
+<section>
+    <label>
+        Escribe tu nombre:
+        <input type="text" [(ngModel)]="nombreUsuario" name="nombre">
+    </label>
+</section>
+
+<section>
+    <label>
+        Ingresa tu programa academico:
+        <select [(ngModel)]="programaAcademico" name="programaAcademico">
+            <option value=""></option>
+            <option value="Lic. en Artes">Lic. en Artes</option>
+            <option value="Ing. Sistemas">Ing. Sistemas</option>
+            <option value="Ing. Quimica">Ing. Quimica</option>
+            <option value="ANI">ANI</option>
+        </select>
+    </label>
+</section>
+
+
+<section>
+    <label>
+        Ingresa tu codigo estudiantil:
+        <input type="number" [(ngModel)]="codigoEstudiantil" name="codigoEstudiantil">
+    </label>
+</section>
+
+
+
+<section>
+    <label>
+        Ingresa tu semestre:
+        <input type=number [(ngModel)]="semestre" name="semestre" min="1" max="10" >
+        @if (semestre > 10 || semestre < 0) {
+            <p style="color:red">No es un semestre valido</p>
+          }
+    </label>
+</section>
+
+<section>
+    <label>
+        Ingresa tu correo:
+        <input type="email" [(ngModel)]="correo" name="correo">
+
+        <p>{{ correoValido() ? 'Este correo es valido' : 'El correo debe terminar con @unipaz.edu.co' }}</p>
+          
+    </label>
+</section>
+
+<section>
+    <label>
+        Ingresa si tienes beca ICETEX:
+        <input type="checkbox" [(ngModel)]="tieneBeca" name="tieneBeca">
+    </label>
+</section>
+
+<section>
+    <label>
+        Ingresa tu color favorito:
+        <input type="color" [(ngModel)]="colorFavorito" name="colorFavorito">
+    </label>
+</section>
+
+</div>
+
+<div class="botones">
+    <button [disabled]="!nombreUsuario || !programaAcademico" (click)="guardar()" class="botoncito">
+      Guardar
+    </button>
+    <button [disabled]="!nombreUsuario || !programaAcademico" (click)="limpiar()">
+      Limpiar
+    </button>
+  </div>
+
+
+
+
+
+@if (nombreUsuario() && programaAcademico()){
+<section class="vista-previa" [class.semestre-avanzado]="semestre >= 7" >
+    
+    <h2>Vista Previa</h2>
+
+    
+    <p>{{ saludo() }}</p>
+    
+
+    @if (codigoEstudiantil()){
+    <p>Codigo estudiantil: {{ codigoEstudiantil() }}</p>
+    }
+
+    @if (semestre){
+    <p>Semestre: {{ semestre }}</p>
+    }
+
+    @if (correo()){
+    <p>Correo: {{ correo() }}</p>
+    }
+
+    @if (tieneBeca()){
+    <p>Tiene beca: {{ tieneBeca() ? 'Sí' : 'No' }}</p>
+    }
+</section>
+}
+</div>
